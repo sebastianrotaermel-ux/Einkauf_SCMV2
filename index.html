@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lernhelfer · Einkauf &amp; Supply Chain Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📦</span>
+      <div>
+        <h1>Lernhelfer</h1>
+        <p class="sub">Einkauf &amp; Supply Chain Management</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="quiz">Üben</button>
+      <button class="tab" data-view="summary">Zusammenfassung</button>
+      <button class="tab" data-view="stats">Statistik</button>
+      <button class="tab" data-view="manage">Fragen verwalten</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- ===== QUIZ VIEW ===== -->
+    <section id="view-quiz" class="view active">
+      <div class="mode-switch">
+        <button class="mode-btn active" data-mode="practice">📖 Übungsmodus</button>
+        <button class="mode-btn" data-mode="exam">📝 Prüfungsmodus</button>
+      </div>
+
+      <div class="toolbar">
+        <label>Thema:
+          <select id="filter-topic"></select>
+        </label>
+        <label>Unterthema:
+          <select id="filter-sub"></select>
+        </label>
+        <label class="practice-only">Auswahl:
+          <select id="filter-status">
+            <option value="all">Alle Fragen</option>
+            <option value="mc">Nur Multiple Choice</option>
+            <option value="open">Nur offene Fragen</option>
+            <option value="unseen">Nur unbeantwortete</option>
+            <option value="wrong">Nur falsch beantwortete</option>
+            <option value="bookmarked">Nur markierte ★</option>
+          </select>
+        </label>
+        <button id="btn-restart" class="ghost practice-only">Neu mischen</button>
+      </div>
+
+      <div id="exam-config" class="exam-config">
+        <label>Anzahl Fragen:
+          <select id="exam-count">
+            <option value="10">10</option>
+            <option value="20" selected>20</option>
+            <option value="30">30</option>
+            <option value="0">Alle der Auswahl</option>
+          </select>
+        </label>
+        <button id="btn-start-exam" class="primary">Prüfung starten</button>
+        <p class="hint">Im Prüfungsmodus gibt es kein Sofort-Feedback – die Auswertung folgt am Ende. Filter nach Thema/Unterthema oben werden berücksichtigt.</p>
+      </div>
+
+      <div id="quiz-progress" class="quiz-progress"></div>
+
+      <div id="quiz-card" class="card">
+        <!-- gefüllt durch JS -->
+      </div>
+
+      <p class="kbd-hint practice-only">⌨️ <kbd>1</kbd>–<kbd>4</kbd> antworten · <kbd>Enter</kbd>/<kbd>→</kbd> weiter · <kbd>B</kbd> markieren</p>
+    </section>
+
+    <!-- ===== SUMMARY VIEW ===== -->
+    <section id="view-summary" class="view">
+      <div class="summary-layout">
+        <aside id="summary-nav" class="summary-nav"></aside>
+        <article id="summary-content" class="summary-content"></article>
+      </div>
+    </section>
+
+    <!-- ===== STATS VIEW ===== -->
+    <section id="view-stats" class="view">
+      <div id="stats-content"></div>
+      <div class="danger-zone">
+        <button id="btn-reset-progress" class="danger">Gesamten Fortschritt zurücksetzen</button>
+      </div>
+    </section>
+
+    <!-- ===== MANAGE VIEW ===== -->
+    <section id="view-manage" class="view">
+      <div class="manage-head">
+        <p>Hier kannst du einzelne Fragen löschen oder gelöschte Fragen wiederherstellen. Löschungen werden lokal gespeichert.</p>
+        <div class="manage-actions">
+          <label>Thema:
+            <select id="manage-topic"></select>
+          </label>
+          <button id="btn-restore-all" class="ghost">Alle wiederherstellen</button>
+        </div>
+      </div>
+      <div id="manage-list" class="manage-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Lokaler Lernhelfer · Fortschritt wird nur in deinem Browser gespeichert.</span>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="summaries.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
